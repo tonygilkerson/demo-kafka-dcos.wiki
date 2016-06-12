@@ -1,4 +1,4 @@
-# create cluster
+# Install DC/OS on Vagrant
 
 todo say how to setup the cluster, something like:
 
@@ -10,7 +10,7 @@ $ vagrant up m1 a1 a2 a3 a4 p1 boot
 ```
 
 
-# kafka setup
+# Kafka Setup
 
 see:  https://dcos.io/docs/1.7/usage/tutorials/kafka/#install-kafka
 
@@ -32,10 +32,12 @@ To start a minimal cluster with a single broker, create a JSON options file name
 }
 ```
 
-Install the Kafka cluster
+
+Install Kafka
 ```
 $ dcos package install kafka --options=kafka-minimal.json
 ```
+
 
 
 
