@@ -39,6 +39,17 @@ Install Kafka
 $ dcos package install kafka --options=kafka-minimal.json
 ```
 
+#Create topics
+
+Open git bash and use DCOS CLI to create the kafka topics.  Notice the ` txq `  gets 10 partitions. This will allow us to scale up the consumer group on that queue and have up to 10 concurrent consumers.  That should make for a fun demo.   
+
+```
+$ dcos kafka topic create txq --partitions 10 --replication 1  
+$ dcos kafka topic create storeq --partitions 1 --replication 1
+$ dcos kafka topic create erp --partitions 1 --replication 1  
+```
+
+
 
 
 
