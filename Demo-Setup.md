@@ -39,7 +39,7 @@ Install Kafka
 $ dcos package install kafka --options=kafka-minimal.json
 ```
 
-#Create topics
+#Create Topics
 
 Open git bash and use DCOS CLI to create the kafka topics.  Notice the ` txq `  gets 10 partitions. This will allow us to scale up the consumer group on that queue and have up to 10 concurrent consumers.  That should make for a fun demo.   
 
@@ -49,6 +49,19 @@ $ dcos kafka topic create storeq --partitions 1 --replication 1
 $ dcos kafka topic create erp --partitions 1 --replication 1  
 ```
 
+Use the ` connection ` subcommand to list the location of the broker and zokeeper. This will be needed for the produce and consume scripts.
+
+```
+$ dcos kafka connection
+    "address": [
+        "192.168.65.131:10039"
+    ],
+    "dns": [
+        "broker-0.kafka.mesos:10039"
+    ],
+    "zookeeper": "master.mesos:2181/kafka"
+}
+```
 
 
 
