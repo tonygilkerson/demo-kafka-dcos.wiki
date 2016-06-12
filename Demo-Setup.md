@@ -2,12 +2,13 @@
 
 see:  https://dcos.io/docs/1.7/usage/tutorials/kafka/#install-kafka
 
-use git bash and login to dcos
+use git bash and login to dcos CLI
 
-`$ dcos auth login`
+```
+ $ dcos auth login
+```
 
-
-To start a minimal cluster with a single broker, create a JSON options file named kafka-minimal.json:
+To start a minimal cluster with a single broker, create a JSON options file named ```kafka-minimal.json``` :
 
 ```
 {
@@ -19,8 +20,10 @@ To start a minimal cluster with a single broker, create a JSON options file name
 }
 ```
 
-Install the Kafka cluster:
-
+Install the Kafka cluster
+```
 $ dcos package install kafka --options=kafka-minimal.json
+```
+
 
 
