@@ -1,9 +1,10 @@
 # Install DC/OS on Vagrant
 
-todo say how to setup the cluster, something like:
+For detail instructions see https://dcos.io/docs/1.7/administration/installing/local/ 
 
- 1. install vagrant <include link>
- 2. install virtualbox <include link>
+ 1. Install vagrant
+ 2. Download DC/OS Installer
+ 3. Install DC/OS Vagrant
  
 ```
 $ vagrant up m1 a1 a2 a3 a4 p1 boot
