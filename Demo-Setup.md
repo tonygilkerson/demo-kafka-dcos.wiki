@@ -9,8 +9,6 @@ todo say how to setup the cluster, something like:
 $ vagrant up m1 a1 a2 a3 a4 p1 boot
 ```
 
-***
-
 
 # kafka setup
 
