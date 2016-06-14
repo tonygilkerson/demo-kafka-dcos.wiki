@@ -39,16 +39,17 @@ First we need to get the hostname for the kafka broker and zookeeper by running 
 
 
 ```
-$ dcos kafka connection
+$  dcos kafka connection
 {
     "address": [
-        "192.168.65.121:9729"
+        "192.168.65.131:9491"
     ],
     "dns": [
-        "<broker:port>"
+        "broker-0.kafka.mesos:9491"
     ],
-    "zookeeper": "<zk:port>"
+    "zookeeper": "master.mesos:2181/kafka"
 }
+
 ```
 
 open a git Bash console window and set the background to blue, ssh to m1.dcos and run the following
