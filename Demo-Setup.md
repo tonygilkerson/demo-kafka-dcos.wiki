@@ -227,6 +227,30 @@ $ scp vagrant@m1.dcos:~/txproducerv1.tar ./
 
 ## txConsumer.sh
 
+We are going to create a script that will consume messages for the ` txq `, transform the messages and place the new transformed message on the ` storeq `.  After that we will save it as a new docker image. We will do this manually for now, eventually I hope to replace this with a dockerfile build.  
+
+Modify the base image
+```
+[vagrant@m1 ~]$ docker run -it mesosphere/kafka-client /bin/bash
+```
+Install vi
+```	
+root@20a0b92a0925:/bin# apt-get update; apt-get install vim
+```
+
+Create the txProducer.sh script
+```
+root@20a0b92a0925:/bin# vim txConsumer.sh
+root@20a0b92a0925:/bin# chmod +x txConsumer.sh 
+```
+
+todo - see if you can link to this source.. 
+~/Documents/GitHub/demo-kafka-dcos/script/txProducer.sh
+
+```
+src for txConsumer.sh goes here
+```
+
 
 
 	
