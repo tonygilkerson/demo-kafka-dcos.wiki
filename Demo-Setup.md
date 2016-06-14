@@ -99,7 +99,7 @@ tonyg@ADMINIB-H00357J MINGW64 ~/Documents/GitHub/demo-kafka-dcos/config (master)
 $ dcos package install kafka-manager --options=./kafka-manager-config.json
 ```
 
-Note zk must match the zookeeper value from above.  Also, 1024 memory is required, as a result I had to add memory to one of my agent nodes.  When I fist tried the install got stuck in the waiting state because of not enough resources. 
+Note zk must match the zookeeper value from above.  Also, 1024 memory is required, as a result I had to add memory to one of my agent nodes.  When I first tried the install got stuck in the waiting state because of not enough resources. 
 
 ```
 $ cat kafka-manager-config.json
@@ -116,6 +116,16 @@ $ cat kafka-manager-config.json
   }
 }
 ```
+
+Open the kafka manager UI from the marathon task
+![kafka manager UI](https://raw.githubusercontent.com/tonygilkerson/demo-kafka-dcos/master/images/kafka-mgr-web-01.PNG)
+
+aegtodo
+[[../images/kafka-mgr-web-01.PNG]]
+
+Add the kafka cluster
+[kafka manager UI](../blob/master/images/kafka-mgr-web-02-add-cluster.PNG)
+
 
 ***
 
