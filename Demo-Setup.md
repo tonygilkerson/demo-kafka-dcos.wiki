@@ -140,7 +140,7 @@ $ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=TxGro
 //place message on storeq
 $  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test Store Message | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic storeq;"
 
-//read message from txq (best if done in seperate window)
+//read message from storeq (best if done in seperate window)
 $ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=StoreGroup > ./store.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic storeq --consumer.config ./store.consumer.properties; "
 	
 	
