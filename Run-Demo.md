@@ -1,6 +1,6 @@
 # Create TX Srevice
 
-Create the txservice task in marathon. Be sure to replace the broker and zookeepr names to matche the 
+Create the txservice task in marathon. Be sure to replace the broker and zookeepr names to match the 
 ```
 {
   "id": "/txservice",
@@ -30,8 +30,7 @@ Create the txservice task in marathon. Be sure to replace the broker and zookeep
   ]
 }
 ```
-
-variation on constraints : hostname:CLUSTER:192.168.65.141
+> variation on constraints : hostname:CLUSTER:192.168.65.141
 
 # Fire up some console windows
 
@@ -67,10 +66,22 @@ $ ssh vagrant@m1.dcos
 $ [vagrant@m1 ~]$ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=StoreGroup > ./store.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic storeq --consumer.config ./store.consumer.properties; "
 ```
 
-
 ***
 
+# Demo - Scale up for high Volume
 
+* with the txService suspended
+* publish 25 messages to the txq
+* scale txService to 1
+* time how long it takes to process all 25
+* note the txService is designed to process one message a second 
+* scale txService to 0, publish 25 messages to the txq
+* scale txService to 3
+* now we should get linear growth!
+* repeat again with larger scale for more affect...
+
+
+***
 
 # hello world service
 
