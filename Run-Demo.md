@@ -1,5 +1,8 @@
-# Create TX Srevice
+# Demo Prep
+We need to set a few things up first...
 
+## Create TX Srevice
+ 
 Create the txservice task in marathon. Be sure to replace the broker and zookeepr names to match the 
 ```
 {
@@ -32,7 +35,7 @@ Create the txservice task in marathon. Be sure to replace the broker and zookeep
 ```
 > variation on constraints : hostname:CLUSTER:192.168.65.141
 
-# Fire up some console windows
+## Fire up some console windows
 
 First we need to get the hostname for the kafka broker and zookeeper by running the kafka connections command.  Make notes of the actual values for `<broker:port>` and `<zk:port>` they will be used below.
 
@@ -79,6 +82,32 @@ $ [vagrant@m1 ~]$ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "ech
 * scale txService to 3
 * now we should get linear growth!
 * repeat again with larger scale for more affect...
+
+# Demo - In-place Upgrade
+
+* with the txService suspended
+* publish 50 messages to the txq
+* scale txService to 1
+ * scaling to 1 is just so we can watch the upgrade take place easier
+* while the service is work off messages
+ * edit marathon task and change
+  *  txconsumer:v1 to txconsumer:v2
+* note messages received should start to switch from 
+```
+Message 1 - TX
+Message 2 - TX
+Message 3 - TX
+```
+ to
+```
+Message 1 - TXv2
+Message 2 - TXv2
+Message 3 - TXv2
+```
+
+* when ready scale txService to 3
+* at first you will see v1 and v2 message land on the storeq
+* eventually all you will see is v2 messages
 
 
 ***
