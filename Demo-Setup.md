@@ -304,37 +304,9 @@ $ ssh vagrant@a1.dcos
 #
 ```
 
-### Create marathon task:
-```
-{
-  "id": "/txservice",
-  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka",
-  "cpus": 1,
-  "mem": 250,
-  "disk": 0,
-  "instances": 0,
-  "constraints": [],
-  "container": {
-    "type": "DOCKER",
-    "volumes": [],
-    "docker": {
-      "image": "txconsumer:v1",
-      "network": "HOST",
-      "privileged": false,
-      "parameters": [],
-      "forcePullImage": false
-    }
-  },
-  "portDefinitions": [
-    {
-      "port": 10001,
-      "protocol": "tcp",
-      "labels": {}
-    }
-  ]
-}
-```
-variation : hostname:CLUSTER:192.168.65.141
+
+
+
 
 
 	
