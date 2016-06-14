@@ -90,8 +90,7 @@ $ [vagrant@m1 ~]$ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "ech
 * scale txService to 1
  * scaling to 1 is just so we can watch the upgrade take place easier
 * while the service is work off messages
- * edit marathon task and change
-  *  txconsumer:v1 to txconsumer:v2
+ * edit marathon task and change from `txconsumer:v1` to `txconsumer:v2`
 * note messages received should start to switch from 
 ```
 Message 1 - TX
