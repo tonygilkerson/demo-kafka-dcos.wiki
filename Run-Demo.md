@@ -148,12 +148,11 @@ Message 3 - TXv2
 
 # Demo - Auto Restart Task
 
-* 
-with the txService suspended
-publish 25 messages to the txq
-scale txService to 1
-power down the VM hosting he service
-watch the service get rescheduled on a new node and finish working the queue
+* with the txService suspended
+* publish 25 messages to the txq
+* scale txService to 1
+* power down the VM hosting the service
+* watch the service gets rescheduled on a new node and finish working the queue
 
 
 ***
