@@ -46,8 +46,10 @@ To start a minimal cluster with a single broker, create a JSON options file name
 
 
 Install Kafka
+
 ```
-$ dcos package install kafka --options=~/Documents/GitHub/demo-kafka-dcos/config/kafka-minimal.json
+tonyg@ADMINIB-H00357J MINGW64 ~/Documents/GitHub/demo-kafka-dcos/config (master)
+$ dcos package install kafka --options=./kafka-minimal.json
 ```
 
 After a few seconds you should see the following but it may take longer for the install to complete over the cluster.  To verify the install make sure the kafka task in marathon is healthy. 
@@ -91,7 +93,8 @@ $ dcos kafka connection
 #Install kafka-manager
 
 ```
-$ dcos package install kafka-manager --options=~/Documents/GitHub/demo-kafka-dcos/config/kafka-manager-config.json
+tonyg@ADMINIB-H00357J MINGW64 ~/Documents/GitHub/demo-kafka-dcos/config (master)
+$ dcos package install kafka-manager --options=./kafka-manager-config.json
 ```
 
 tonyg@ADMINIB-H00357J MINGW64 ~/Documents/GitHub/demo-kafka-dcos/config (master)
