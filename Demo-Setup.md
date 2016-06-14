@@ -11,7 +11,8 @@ For detail instructions see https://dcos.io/docs/1.7/administration/installing/l
 Clone this repo for easy access to example config files and scripts.
 
 ```
-$ cd ~/Documents/GitHub/demo-kafka-dcos //This is the location I will use in my sample commands
+//This is the location I will use in my sample commands below
+$ cd ~/Documents/GitHub/demo-kafka-dcos 
 $ git clone https://github.com/tonygilkerson/demo-kafka-dcos
 ```
 
@@ -46,7 +47,7 @@ To start a minimal cluster with a single broker, create a JSON options file name
 
 Install Kafka
 ```
-$ dcos package install kafka --options=kafka-minimal.json
+$ dcos package install kafka --options=~/Documents/GitHub/demo-kafka-dcos/config/kafka-minimal.json
 ```
 
 After a few seconds you should see the following but it may take longer for the install to complete over the cluster.  To verify the install make sure the kafka task in marathon is healthy. 
@@ -87,6 +88,11 @@ $ dcos kafka connection
 }
 ```
 
+#Install kafka-manager
+
+```
+$ dcos package install kafka-manager --options=~/Documents/GitHub/demo-kafka-dcos/config/kafka-manager-config.json
+```
 
 
 
