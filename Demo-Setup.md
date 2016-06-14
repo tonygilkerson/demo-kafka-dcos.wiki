@@ -39,6 +39,20 @@ Install Kafka
 $ dcos package install kafka --options=kafka-minimal.json
 ```
 
+After a few seconds you should see the following but it may take longer for the cluster install.  To verify the install make sure the kafka task in marathon is healthy. 
+
+```
+$ dcos package install kafka --options=kafka-minimal.json
+Installing Marathon app for package [kafka] version [1.0.9-0.10.0.0]
+Installing CLI subcommand for package [kafka] version [1.0.9-0.10.0.0]
+New command available: dcos kafka.exe
+DC/OS Kafka Service is being installed.
+
+        Documentation: https://docs.mesosphere.com/usage/services/kafka/
+        Issues: https://docs.mesosphere.com/support/
+```
+
+
 #Create Topics
 
 Open git bash and use DCOS CLI to create the kafka topics.  Notice the ` txq `  gets 10 partitions. This will allow us to scale up the consumer group on that queue and have up to 10 concurrent consumers.  That should make for a fun demo.   
