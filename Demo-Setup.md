@@ -5,6 +5,17 @@ For detail instructions see https://dcos.io/docs/1.7/administration/installing/l
  1. Install vagrant
  2. Download DC/OS Installer
  3. Install DC/OS Vagrant
+
+# Clone this repo 
+
+Clone this repo for easy access to example config files and scripts.
+
+```
+$ cd ~/Documents/GitHub/demo-kafka-dcos      //This is the location I will use in my sample commands
+$ git clone https://github.com/tonygilkerson/demo-kafka-dcos
+```
+
+
  
 ```
 $ vagrant up m1 a1 a2 a3 a4 p1 boot
@@ -63,7 +74,7 @@ $ dcos kafka topic create storeq --partitions 1 --replication 1
 $ dcos kafka topic create erp --partitions 1 --replication 1  
 ```
 
-Use the ` connection ` subcommand to list the location of the broker and zokeeper. This will be needed for the produce and consume scripts.
+Use the new kafka subcommand ` connection ` to list the location of the broker and zookeeper. This will be needed for the produce and consume scripts later on.
 
 ```
 $ dcos kafka connection
