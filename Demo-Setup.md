@@ -39,7 +39,7 @@ Install Kafka
 $ dcos package install kafka --options=kafka-minimal.json
 ```
 
-After a few seconds you should see the following but it may take longer for the cluster install.  To verify the install make sure the kafka task in marathon is healthy. 
+After a few seconds you should see the following but it may take longer for the install to complete over the cluster.  To verify the install make sure the kafka task in marathon is healthy. 
 
 ```
 $ dcos package install kafka --options=kafka-minimal.json
