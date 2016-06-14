@@ -51,13 +51,19 @@ $ dcos kafka connection
 }
 ```
 
-open a git Bash console window and set the background to blue.  ssh to m1.dcos and run the following
+open a git Bash console window and set the background to blue, ssh to m1.dcos and run the following
 ```
 $ ssh vagrant@m1.dcos
-$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
+$ [vagrant@m1 ~]$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
+
 ```
 
-open a second git Bash console window and set the background to red.
+open a second git Bash console window and set the background to red, ssh to m1.dcos and run the following
+```
+$ ssh vagrant@m1.dcos
+$ [vagrant@m1 ~]$ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=StoreGroup > ./store.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic storeq --consumer.config ./store.consumer.properties; "
+```
+
 
 ***
 
