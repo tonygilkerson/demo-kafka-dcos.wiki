@@ -128,6 +128,7 @@ $ ssh vagrant@m1.dcos
 [vagrant@m1 ~]$ 
 
 ```	
+## adhock produce and consume
 	
 Run the following commands making sure you use the correct values for the broker-list and zookeeper host.
 ```
