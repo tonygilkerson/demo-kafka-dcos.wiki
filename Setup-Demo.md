@@ -65,6 +65,22 @@ DC/OS Kafka Service is being installed.
         Issues: https://docs.mesosphere.com/support/
 ```
 
+Use the new kafka subcommand ` connection ` to list the location of the broker and zookeeper. This will be needed for the produce and consume scripts later on.
+
+```
+$ dcos kafka connection
+{
+    "address": [
+        "192.168.65.131:9491"
+    ],
+    "dns": [
+        "broker-0.kafka.mesos:9491"
+    ],
+    "zookeeper": "master.mesos:2181/kafka"
+}
+
+
+```
 
 #Create Topics
 
@@ -76,21 +92,6 @@ $ dcos kafka topic create storeq --partitions 1 --replication 1
 $ dcos kafka topic create erp --partitions 1 --replication 1  
 ```
 
-Use the new kafka subcommand ` connection ` to list the location of the broker and zookeeper. This will be needed for the produce and consume scripts later on.
-
-```
-$ dcos kafka connection
-{
-    "address": [
-        "192.168.65.121:9729"
-    ],
-    "dns": [
-        "broker-0.kafka.mesos:9729"
-    ],
-    "zookeeper": "master.mesos:2181/kafka"
-}
-
-```
 
 #Install kafka-manager
 
