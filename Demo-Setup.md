@@ -1,4 +1,4 @@
-[txConsume.sh](../../blob/master/scripts/txConsumer.sh)
+[txConsume.sh](../blob/master/scripts/txConsumer.sh)
 
 # Install DC/OS on Vagrant
 
