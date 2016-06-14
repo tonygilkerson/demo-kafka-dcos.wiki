@@ -119,7 +119,7 @@ $ cat kafka-manager-config.json
 
 # Create producer and consumer apps
 
-Before we get started let's verify that we can put messages on the ` txq ` Do this work on the `m1.dcos` node
+Before we get started let's verify that we can put\get messages on the ` txq ` Do this work on the `m1.dcos` node
 
 ```
 $ ssh vagrant@m1.dcos
@@ -127,16 +127,60 @@ $ ssh vagrant@m1.dcos
 
 ```	
 	
-Run the following commands making sure you use the correct values for the broker-list.
+Run the following commands making sure you use the correct values for the broker-list and zookeeper host.
 ```
 //place message on txq
 $  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test Message | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic txq;"
 
-//read message from txq
+//read message from txq (best if done in seperate window)
 $ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=TxGroup > ./tx.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic txq --consumer.config ./tx.consumer.properties; "
 	
+```
+
+## txProducer.sh
+
+We are going to create a script that will create messages for the ` txq ` and then save that as a new docker image. We will do this manually for now, eventually I hope to replace this with a dockerfile build.  
+
+Modify the base image
+```
+[vagrant@m1 ~]$ docker run -it mesosphere/kafka-client /bin/bash
+```
+Install vi
+```	
+root@20a0b92a0925:/bin# apt-get update; apt-get install vim
+```
+
+Create the txProducer.sh script
+```
+root@20a0b92a0925:/bin# vim txProducer.sh
+root@20a0b92a0925:/bin# chmod +x txProducer.sh 
+```
+
+todo - see if you can link to this source.. 
+~/Documents/GitHub/demo-kafka-dcos/script/txProducer.sh
 
 ```
-## txC
-Do the following to create the necessary kafka producers and consumers
+#!/bin/bash
+
+#
+# $1 - broker-list
+# $2 - number of messages to publish
+#
+# usage:
+#  txProducer.sh broker-0.kafka.mesos:9729 3
+#
+for i in `seq 1 $2`; do
+
+        cmd="echo 'Message ${i}' | ";
+        cmd+="./kafka-console-producer.sh --broker-list ${1} --topic txq;";
+
+
+        echo $cmd
+        eval $cmd;
+
+
+done;
+```
+
+
 
