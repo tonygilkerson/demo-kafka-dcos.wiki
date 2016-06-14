@@ -302,7 +302,7 @@ Commit changes:
 
 to run it do something like this:
 ```
-$ docker run -it --rm txconsumer:v2 /bin/bash -c " ./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka"
+$ docker run -it --rm txconsumer:v2 /bin/bash -c "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka"
 ```	
 
 ### Save the images
@@ -355,6 +355,39 @@ $ ssh vagrant@a1.dcos
 # do for a1, a2, a3, a4 and p1
 #
 ```
+
+### Create marathon task:
+```
+{
+  "id": "/txservice",
+  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka",
+  "cpus": 1,
+  "mem": 250,
+  "disk": 0,
+  "instances": 0,
+  "constraints": [],
+  "container": {
+    "type": "DOCKER",
+    "volumes": [],
+    "docker": {
+      "image": "txconsumer:v1",
+      "network": "HOST",
+      "privileged": false,
+      "parameters": [],
+      "forcePullImage": false
+    }
+  },
+  "portDefinitions": [
+    {
+      "port": 10001,
+      "protocol": "tcp",
+      "labels": {}
+    }
+  ]
+}
+```
+variation : hostname:CLUSTER:192.168.65.141
+
 
 	
 	
