@@ -118,13 +118,10 @@ $ cat kafka-manager-config.json
 ```
 
 Open the kafka manager UI from the marathon task
-![kafka manager UI](https://raw.githubusercontent.com/tonygilkerson/demo-kafka-dcos/master/images/kafka-mgr-web-01.PNG)
-
-aegtodo
-[[../images/kafka-mgr-web-01.PNG]]
+[[images/kafka-mgr-web-01.PNG]]
 
 Add the kafka cluster
-[kafka manager UI](../blob/master/images/kafka-mgr-web-02-add-cluster.PNG)
+[[images/kafka-mgr-web-02-add-cluster.PNG]]
 
 
 ***
