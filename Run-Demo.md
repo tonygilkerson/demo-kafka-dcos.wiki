@@ -52,6 +52,7 @@ $  dcos kafka connection
 
 ```
 
+### Producer
 open a git Bash console window and set the background to blue, ssh to m1.dcos and run the following
 ```
 $ ssh vagrant@m1.dcos
@@ -59,6 +60,7 @@ $ [vagrant@m1 ~]$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.
 
 ```
 
+###Consumer
 open a second git Bash console window and set the background to red, ssh to m1.dcos and run the following
 ```
 $ ssh vagrant@m1.dcos
