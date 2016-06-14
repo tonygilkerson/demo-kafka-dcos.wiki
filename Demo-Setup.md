@@ -1,3 +1,5 @@
+[txConsume.sh](../../blob/master/scripts/txConsumer.sh)
+
 # Install DC/OS on Vagrant
 
 For detail instructions see https://dcos.io/docs/1.7/administration/installing/local/ 
@@ -227,6 +229,8 @@ root@20a0b92a0925:/bin# vim txConsumer.sh
 root@20a0b92a0925:/bin# chmod +x txConsumer.sh 
 ```
 
+
+[aegtodo txConsume.sh](demo-kafka-dcos/blob/master/scripts/txConsumer.sh)
 todo - see if you can link to this source.. 
 ~/Documents/GitHub/demo-kafka-dcos/script/txConsume.sh
 
