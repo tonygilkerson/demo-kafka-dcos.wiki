@@ -139,7 +139,10 @@ $ ssh vagrant@m1.dcos
 	
 Run the following commands making sure you use the correct values for the broker-list and zookeeper host.
 ```
-//place message on txq
+//place multiple messages on txq (after you creat the txProduce.sh script below you will be able to do this
+$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
+
+//place single message on txq
 $  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test TX Message | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic txq;"
 
 //read message from txq (best if done in seperate window)
@@ -152,8 +155,7 @@ $  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test Store Mes
 $ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=StoreGroup > ./store.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic storeq --consumer.config ./store.consumer.properties; "
 
 	
-//place multiple messages on txq (after you creat the txProduce.sh script below you will be able to do this
-$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
+
 	
 ```
 
