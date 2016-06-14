@@ -1,5 +1,3 @@
-[txConsume.sh](../blob/master/scripts/txConsumer.sh)
-
 # Install DC/OS on Vagrant
 
 For detail instructions see https://dcos.io/docs/1.7/administration/installing/local/ 
@@ -171,31 +169,8 @@ root@20a0b92a0925:/bin# vim txProducer.sh
 root@20a0b92a0925:/bin# chmod +x txProducer.sh 
 ```
 
-todo - see if you can link to this source.. 
-~/Documents/GitHub/demo-kafka-dcos/script/txProducer.sh
+click here to see the source code for [txConsume.sh](../blob/master/scripts/txConsumer.sh)
 
-```
-#!/bin/bash
-
-#
-# $1 - broker-list
-# $2 - number of messages to publish
-#
-# usage:
-#  txProducer.sh broker-0.kafka.mesos:9729 3
-#
-for i in `seq 1 $2`; do
-
-        cmd="echo 'Message ${i}' | ";
-        cmd+="./kafka-console-producer.sh --broker-list ${1} --topic txq;";
-
-
-        echo $cmd
-        eval $cmd;
-
-
-done;
-```
 
 commit the changes to create a new image:
 ```
