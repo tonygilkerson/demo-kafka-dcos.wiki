@@ -287,6 +287,35 @@ done;
 
 ```
 
+Commit changes:
+```	
+[vagrant@m1 ~]$ docker commit -m "Add txConsume.sh" -a "Tony Gilkerson" 69efe71fa8a4 txconsumer:v1
+```	
+
+to run it do something like this:
+```
+$ docker run -it --rm txconsumer:v1 /bin/bash -c " ./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka"
+```	
+
+## txConsumer.sh v2
+
+Modify v1 image to make a v2 image so I can demo upgrades.  Boy I really need to do a docker build instead :-)
+```
+[vagrant@m1 ~]$ docker run -it txconsumer:v1 /bin/bash
+```
+	
+Modify the script:
+```
+root@20a0b92a0925:/bin# vim txConsumer.sh
+
+…
+ #echo $m - TX > txConsumerOut.tmp;
+ echo $m - TXv2 > txConsumerOut.tmp;
+	
+…
+	
+```
+
 
 
 	
