@@ -129,7 +129,12 @@ $ ssh vagrant@m1.dcos
 	
 Run the following commands making sure you use the correct values for the broker-list.
 ```
-$docker run -it --rm mesosphere/kafka-client /bin/bash -c "Test Message' | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic txq;"
+//place message on txq
+$  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test Message | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic txq;"
+
+//read message from txq
+$ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=TxGroup > ./tx.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic txq --consumer.config ./tx.consumer.properties; "
+	
 
 ```
 ## txC
