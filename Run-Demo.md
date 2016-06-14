@@ -108,6 +108,53 @@ Message 3 - TXv2
 * at first you will see v1 and v2 message land on the storeq
 * eventually all you will see is v2 messages
 
+# Demo - Canary Upgrade
+
+* with the txService suspended
+* publish 50 messages to the txq
+* scale txService to 3
+* create a new `txservicecanary` task, scale it to 1
+* monitor the canary until you are happy and then do the In-place Upgrade
+
+```
+{
+  "id": "/txservicecanary",
+  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka",
+  "cpus": 1,
+  "mem": 250,
+  "disk": 0,
+  "instances": 0,
+  "constraints": [],
+  "container": {
+    "type": "DOCKER",
+    "volumes": [],
+    "docker": {
+      "image": "txconsumer:v2",
+      "network": "HOST",
+      "privileged": false,
+      "parameters": [],
+      "forcePullImage": false
+    }
+  },
+  "portDefinitions": [
+    {
+      "port": 10001,
+      "protocol": "tcp",
+      "labels": {}
+    }
+  ]
+}
+```
+
+# Demo - Auto Restart Task
+
+* 
+with the txService suspended
+publish 25 messages to the txq
+scale txService to 1
+power down the VM hosting he service
+watch the service get rescheduled on a new node and finish working the queue
+
 
 ***
 
