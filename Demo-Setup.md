@@ -143,7 +143,10 @@ $  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test Store Mes
 
 //read message from storeq (best if done in seperate window)
 $ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=StoreGroup > ./store.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic storeq --consumer.config ./store.consumer.properties; "
+
 	
+//place multiple messages on txq (after you creat the txProduce.sh script below you will be able to do this
+$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
 	
 ```
 
