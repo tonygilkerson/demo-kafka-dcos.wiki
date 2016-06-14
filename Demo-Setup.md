@@ -11,10 +11,9 @@ For detail instructions see https://dcos.io/docs/1.7/administration/installing/l
 Clone this repo for easy access to example config files and scripts.
 
 ```
-$ cd ~/Documents/GitHub/demo-kafka-dcos      //This is the location I will use in my sample commands
+$ cd ~/Documents/GitHub/demo-kafka-dcos //This is the location I will use in my sample commands
 $ git clone https://github.com/tonygilkerson/demo-kafka-dcos
 ```
-
 
  
 ```
