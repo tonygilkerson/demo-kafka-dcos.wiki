@@ -3,8 +3,8 @@
 Let's start with a hello world service just get introduced to mesos and marathon UI
 
 * this is something like a mini VM running Linux centos
-* the command is a few bash commands that endlessly loops and prints the time
-* use this to show how tasks are created, deployed and monitored (use nodes UI to view logs)
+* the command specifies a few bash commands that endlessly loops and prints the time
+* use this to show how tasks are created, deployed and monitored 
 
 ```
 {
@@ -23,4 +23,40 @@ Let's start with a hello world service just get introduced to mesos and marathon
   }
 }
 ```
+
+
+# Create tx service
+
+Create the txservice task in marathon. Be sure to replace the broker and zookeepr names to matche the 
+```
+{
+  "id": "/txservice",
+  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka",
+  "cpus": 1,
+  "mem": 250,
+  "disk": 0,
+  "instances": 0,
+  "constraints": [],
+  "container": {
+    "type": "DOCKER",
+    "volumes": [],
+    "docker": {
+      "image": "txconsumer:v1",
+      "network": "HOST",
+      "privileged": false,
+      "parameters": [],
+      "forcePullImage": false
+    }
+  },
+  "portDefinitions": [
+    {
+      "port": 10001,
+      "protocol": "tcp",
+      "labels": {}
+    }
+  ]
+}
+```
+variation : hostname:CLUSTER:192.168.65.141
+
 
