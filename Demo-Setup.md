@@ -117,9 +117,11 @@ $ cat kafka-manager-config.json
 }
 ```
 
+***
+
 # Create producer and consumer apps
 
-Before we get started let's verify that we can put\get messages on the ` txq ` Do this work on the `m1.dcos` node
+Before we get started let's verify that we can put\get messages on the ` txq ` and `storeq`. Do this work on the `m1.dcos` node
 
 ```
 $ ssh vagrant@m1.dcos
@@ -130,10 +132,17 @@ $ ssh vagrant@m1.dcos
 Run the following commands making sure you use the correct values for the broker-list and zookeeper host.
 ```
 //place message on txq
-$  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test Message | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic txq;"
+$  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test TX Message | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic txq;"
 
 //read message from txq (best if done in seperate window)
 $ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=TxGroup > ./tx.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic txq --consumer.config ./tx.consumer.properties; "
+
+//place message on storeq
+$  docker run -it --rm mesosphere/kafka-client /bin/bash -c "echo Test Store Message | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic storeq;"
+
+//read message from txq (best if done in seperate window)
+$ docker run -it --rm  mesosphere/kafka-client /bin/bash -c "echo group.id=StoreGroup > ./store.consumer.properties; ./kafka-console-consumer.sh --zookeeper master.mesos:2181/kafka --topic storeq --consumer.config ./store.consumer.properties; "
+	
 	
 ```
 
@@ -214,8 +223,9 @@ $ scp vagrant@m1.dcos:~/txproducerv1.tar ./
 
 ```	
 
+***
 
-
+## txConsumer.sh
 
 
 
