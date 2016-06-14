@@ -80,14 +80,16 @@ Use the new kafka subcommand ` connection ` to list the location of the broker a
 
 ```
 $ dcos kafka connection
+{
     "address": [
-        "192.168.65.131:10039"
+        "192.168.65.121:9729"
     ],
     "dns": [
-        "broker-0.kafka.mesos:10039"
+        "broker-0.kafka.mesos:9729"
     ],
     "zookeeper": "master.mesos:2181/kafka"
 }
+
 ```
 
 #Install kafka-manager
@@ -114,4 +116,22 @@ $ cat kafka-manager-config.json
   }
 }
 ```
+
+# Create producer and consumer apps
+
+Before we get started let's verify that we can put messages on the ` txq ` Do this work on the `m1.dcos` node
+
+```
+$ ssh vagrant@m1.dcos
+[vagrant@m1 ~]$ 
+
+```	
+	
+Run the following commands making sure you use the correct values for the broker-list.
+```
+$docker run -it --rm mesosphere/kafka-client /bin/bash -c "Test Message' | ./kafka-console-producer.sh --broker-list broker-0.kafka.mesos:9729 --topic txq;"
+
+```
+## txC
+Do the following to create the necessary kafka producers and consumers
 
