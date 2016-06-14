@@ -182,5 +182,45 @@ for i in `seq 1 $2`; do
 done;
 ```
 
+commit the changes to create a new image:
+```
+[vagrant@m1 ~]$ docker commit -m "Add txProducer.sh" -a "Tony Gilkerson" 6d0d1c1df87c  txproducer:v1
+```
+
+to run it do something like this, in this example I am producing 10 orders:
+```
+$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
+```	
+
+Save the image
+```
+[vagrant@m1 ~]$ docker save txproducer:v1 > txproducerv1.tar
+```
+
+Copy the saved image from the VM to my laptop
+
+```
+tonyg@ADMINIB-H00357J MINGW64 /
+$ cd
+
+tonyg@ADMINIB-H00357J MINGW64 ~
+$ mkdir dcos-saved-docker-images
+
+tonyg@ADMINIB-H00357J MINGW64 ~
+$ cd dcos-saved-docker-images/
+
+tonyg@ADMINIB-H00357J MINGW64 ~/dcos-saved-docker-images
+$ scp vagrant@m1.dcos:~/txproducerv1.tar ./
+
+```	
+
+
+
+
+
+
+	
+
+
 
 
