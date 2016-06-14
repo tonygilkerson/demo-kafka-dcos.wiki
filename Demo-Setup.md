@@ -94,5 +94,21 @@ $ dcos kafka connection
 $ dcos package install kafka-manager --options=~/Documents/GitHub/demo-kafka-dcos/config/kafka-manager-config.json
 ```
 
+tonyg@ADMINIB-H00357J MINGW64 ~/Documents/GitHub/demo-kafka-dcos/config (master)
 
+```
+$ cat kafka-manager-config.json
+{
+  "service": {
+    "name": "kafka-manager"
+  },
+  "kafka-manager": {
+    "cpus": 1,
+    "mem": 1024,
+    "zk": "master.mesos:2181",  // must match kafka connection from above
+    "instances": 1,
+    "application_secret": "password"
+  }
+}
+```
 
