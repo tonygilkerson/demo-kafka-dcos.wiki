@@ -246,7 +246,7 @@ to run it do something like this:
 $ docker run -it --rm txconsumer:v2 /bin/bash -c "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka"
 ```	
 
-### Save the images
+# Save and publish the images
 
 Save the docker images from the local repository on m1.dcos to a tar file
 ```
