@@ -316,9 +316,16 @@ root@20a0b92a0925:/bin# vim txConsumer.sh
 	
 ```
 
+Commit changes:
+```
+[vagrant@m1 ~]$ docker commit -m "update txConsume.sh" -a "Tony Gilkerson" 62f693e79a10 txconsumer:v2
+```
 
+to run it do something like this:
+```
+$ docker run -it --rm txconsumer:v2 /bin/bash -c " ./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka"
+```	
 
-	
 
 
 
