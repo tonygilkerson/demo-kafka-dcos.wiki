@@ -35,8 +35,29 @@ variation on constraints : hostname:CLUSTER:192.168.65.141
 
 # Fire up some console windows
 
+First we need to get the hostname for the kafka broker and zookeeper by running the kafka connections command.  Make notes of the actual values for `<broker:port>` and `<zk:port>` they will be used below.
 
 
+```
+$ dcos kafka connection
+{
+    "address": [
+        "192.168.65.121:9729"
+    ],
+    "dns": [
+        "<broker:port>"
+    ],
+    "zookeeper": "<zk:port>"
+}
+```
+
+open a git Bash console window and set the background to blue.  ssh to m1.dcos and run the following
+```
+$ ssh vagrant@m1.dcos
+$ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
+```
+
+open a second git Bash console window and set the background to red.
 
 ***
 
