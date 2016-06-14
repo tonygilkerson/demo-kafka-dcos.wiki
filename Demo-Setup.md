@@ -201,27 +201,6 @@ to run it do something like this, in this example I am producing 10 orders:
 $ docker run -it --rm txproducer:v1 /bin/bash -c " ./txProducer.sh broker-0.kafka.mesos:9729 3"
 ```	
 
-Save the image
-```
-[vagrant@m1 ~]$ docker save txproducer:v1 > txproducerv1.tar
-```
-
-Copy the saved image from the VM to my laptop
-
-```
-tonyg@ADMINIB-H00357J MINGW64 /
-$ cd
-
-tonyg@ADMINIB-H00357J MINGW64 ~
-$ mkdir dcos-saved-docker-images
-
-tonyg@ADMINIB-H00357J MINGW64 ~
-$ cd dcos-saved-docker-images/
-
-tonyg@ADMINIB-H00357J MINGW64 ~/dcos-saved-docker-images
-$ scp vagrant@m1.dcos:~/txproducerv1.tar ./
-
-```	
 
 ***
 
@@ -326,7 +305,58 @@ to run it do something like this:
 $ docker run -it --rm txconsumer:v2 /bin/bash -c " ./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka"
 ```	
 
+### Save the images
 
+Save the docker images from the local repository on m1.dcos to a tar file
+```
+[vagrant@m1 ~]$ docker save txproducer:v1 > txproducerv1.tar
+[vagrant@m1 ~]$ docker save txconsumer:v1 > txconsumerv1.tar
+[vagrant@m1 ~]$ docker save txconsumer:v2 > txconsumerv2.tar
 
+```
+
+Copy the saved image from the m1.dcos VM to my laptop
+
+```
+tonyg@ADMINIB-H00357J MINGW64 /
+$ cd
+
+tonyg@ADMINIB-H00357J MINGW64 ~
+$ mkdir dcos-saved-docker-images
+
+tonyg@ADMINIB-H00357J MINGW64 ~
+$ cd dcos-saved-docker-images/
+
+tonyg@ADMINIB-H00357J MINGW64 ~/dcos-saved-docker-images
+$ scp vagrant@m1.dcos:~/txproducerv1.tar ./
+$ scp vagrant@m1.dcos:~/txconsumerv1.tar ./
+$ scp vagrant@m1.dcos:~/txconsumerv2.tar ./
+```
+
+copy saved images from my laptop to each agent node
+```
+tonyg@ADMINIB-H00357J MINGW64 ~/dcos-saved-docker-images
+$ cd ~/dcos-saved-docker-images
+	
+tonyg@ADMINIB-H00357J MINGW64 ~/dcos-saved-docker-images
+$ scp *.tar vagrant@a1.dcos:~/
+$ scp *.tar vagrant@a2.dcos:~/
+$ scp *.tar vagrant@a3.dcos:~/
+$ scp *.tar vagrant@a4.dcos:~/
+$ scp *.tar vagrant@p1.dcos:~/
+```	
+ssh to each agent and load the saved images
+```
+tonyg@ADMINIB-H00357J MINGW64 /
+$ ssh vagrant@a1.dcos
+[vagrant@a1 ~]$ docker load < txconsumerv1.tar; docker load < txconsumerv2.tar;docker load < txproducerv1.tar; docker images | grep tx
+
+#
+# do for a1, a2, a3, a4 and p1
+#
+```
+
+	
+	
 
 
