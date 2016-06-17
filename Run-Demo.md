@@ -17,7 +17,7 @@ Create the txservice task in marathon. Be sure to replace the broker and zookeep
     "type": "DOCKER",
     "volumes": [],
     "docker": {
-      "image": "txconsumer:v1",
+      "image": "tonygilkerson/txconsumer:v1",
       "network": "HOST",
       "privileged": false,
       "parameters": [],
@@ -129,7 +129,7 @@ Message 3 - TXv2
     "type": "DOCKER",
     "volumes": [],
     "docker": {
-      "image": "txconsumer:v2",
+      "image": "tonygilkerson/txconsumer:v2",
       "network": "HOST",
       "privileged": false,
       "parameters": [],
