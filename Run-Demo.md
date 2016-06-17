@@ -200,3 +200,30 @@ use the hello world service to play around with the scheduler and get introduced
 }
 ```
 
+# DCOS CLI Examples
+
+```
+tonyg@ADMINIB-H00357J MINGW64 ~
+$ dcos task
+NAME     HOST            USER  STATE  ID
+aegecho  192.168.65.111  root    R    aegecho.b31c5d86-3474-11e6-bb0c-0242f75cadd2
+aegtest  192.168.65.111  root    R    aegtest.c0984a87-3476-11e6-bb0c-0242f75cadd2
+
+tonyg@ADMINIB-H00357J MINGW64 ~
+$ dcos marathon task list
+APP       HEALTHY          STARTED                HOST       ID
+/aegecho    True   2016-06-17T10:19:02.799Z  192.168.65.111  aegecho.b31c5d86-3474-11e6-bb0c-0242f75cadd2
+/aegtest    True   2016-06-17T10:32:17.194Z  192.168.65.111  aegtest.c0984a87-3476-11e6-bb0c-0242f75cadd2
+
+tonyg@ADMINIB-H00357J MINGW64 ~
+$ dcos marathon app list
+ID        MEM  CPUS  TASKS  HEALTH  DEPLOYMENT  CONTAINER  CMD
+/aegecho   10  0.02   1/1    ---       ---        DOCKER   None
+/aegtest   10  0.02   1/1    ---       ---        DOCKER   while true; do echo hi the time is `date`; sleep 3; done
+
+
+```
+
+
+
+
