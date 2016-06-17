@@ -176,7 +176,7 @@ use the hello world service to play around with the scheduler and get introduced
   "container": {
     "type": "DOCKER",
     "docker": {
-      "image": "tonygilkerson/aegecho",
+      "image": "tonygilkerson/aegecho:v1",
       "network": "HOST"
     }
   }
