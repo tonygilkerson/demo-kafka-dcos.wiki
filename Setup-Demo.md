@@ -71,13 +71,14 @@ Use the new kafka subcommand ` connection ` to list the location of the broker a
 $ dcos kafka connection
 {
     "address": [
-        "192.168.65.131:9491"
+        "192.168.65.131:9526"
     ],
     "dns": [
-        "broker-0.kafka.mesos:9491"
+        "broker-0.kafka.mesos:9526"
     ],
     "zookeeper": "master.mesos:2181/kafka"
 }
+
 
 
 ```
