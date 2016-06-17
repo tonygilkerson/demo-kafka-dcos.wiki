@@ -12,14 +12,5 @@ For this demo I am going to show a hypothetical order processing flow.
 
 The demo will be focused on deploying, scaling, monitoring and upgrading the _Tx Service_
 
-***
-
-[Demo-Setup](Demo-Setup)
 
 
-
-
-
-***
-
-example "[test](../blob/master/images/<source code>)"
