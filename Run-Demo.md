@@ -169,6 +169,22 @@ use the hello world service to play around with the scheduler and get introduced
 ```
 {
   "id": "aegecho",
+  "cpus": 0.02,
+  "mem": 10,
+  "disk": 0,
+  "instances": 1,
+  "container": {
+    "type": "DOCKER",
+    "docker": {
+      "image": "tonygilkerson/aegecho",
+      "network": "HOST"
+    }
+  }
+}
+--- or ---
+
+{
+  "id": "aegecho",
   "cmd": "while true; do echo hi the time is `date`; sleep 3; done",
   "cpus": 0.02,
   "mem": 10,
