@@ -7,7 +7,7 @@ Create the txservice task in marathon. Be sure to replace the broker and zookeep
 ```
 {
   "id": "/txservice",
-  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka",
+  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9526 master.mesos:2181/kafka",
   "cpus": 1,
   "mem": 250,
   "disk": 0,
@@ -44,10 +44,10 @@ First we need to get the hostname for the kafka broker and zookeeper by running 
 $  dcos kafka connection
 {
     "address": [
-        "192.168.65.131:9491"
+        "192.168.65.131:9526"
     ],
     "dns": [
-        "broker-0.kafka.mesos:9491"
+        "broker-0.kafka.mesos:9526"
     ],
     "zookeeper": "master.mesos:2181/kafka"
 }
@@ -119,7 +119,7 @@ Message 3 - TXv2
 ```
 {
   "id": "/txservicecanary",
-  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9729 master.mesos:2181/kafka",
+  "cmd": "./txConsumer.sh broker-0.kafka.mesos:9526 master.mesos:2181/kafka",
   "cpus": 1,
   "mem": 250,
   "disk": 0,
